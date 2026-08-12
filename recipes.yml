@@ -1,0 +1,38 @@
+recipes:
+  - name: Listener
+    path: familiar.listener
+    module: Listener
+    required: True
+    config: {}
+
+  # - name: FlakyRuntimeError
+  #   path: flaky
+  #   module: Flaky
+  #   required: False
+  #   config:
+  #     fail_after: 3
+  #     fail_mode: raise
+  #
+  # - name: FlakyCleanExit
+  #   path: flaky
+  #   module: Flaky
+  #   required: False
+  #   config:
+  #     fail_after: 1
+  #     fail_mode: clean
+  #
+  # - name: FlakyHang
+  #   path: flaky
+  #   module: Flaky
+  #   required: False
+  #   config:
+  #     fail_after: 1
+  #     fail_mode: hang
+
+  - name: FlakySetupFail
+    path: flaky
+    module: Flaky
+    required: False
+    config:
+      fail_after: 1
+      fail_mode: setup
