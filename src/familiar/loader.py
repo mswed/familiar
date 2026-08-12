@@ -1,7 +1,7 @@
 import yaml
 from importlib import import_module
 from pprint import pprint
-from familiar.utils import ComponentRecipe
+from familiar.lifecycle import ComponentRecipe
 
 
 class Loader:
@@ -19,6 +19,8 @@ class Loader:
         for rr in self.raw_recipes:
             module = import_module(rr.get("path"))
             target = getattr(module, rr.get("module"))
+            conf = getattr(module, "Config")
+            print("Conf is", conf)
             print("loading:", module)
             print("config data is", rr.get("config"))
             config = module.Config(**rr.get("config"))

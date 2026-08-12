@@ -1,45 +1,16 @@
 import sys
 import time
 from dataclasses import dataclass
-from multiprocessing.synchronize import Event
-import signal
-from familiar.logging_setup import configure_logging
-from loguru import logger
+from familiar import Component, ComponentConfig
 
 
 @dataclass
-class Config:
+class Config(ComponentConfig):
     fail_after: int = 5
     fail_mode: str = "raise"
 
 
-class Flaky:
-    @classmethod
-    def as_process(cls, config: Config, stop_event: Event):
-        # configure_logging()
-        # Signal control belongs to the supervisor
-        signal.signal(signal.SIGINT, signal.SIG_IGN)
-        p = cls(config, stop_event)
-        p.start()
-
-    def __init__(self, config, stop_event: Event) -> None:
-        self.config = config
-        self.stop_event = stop_event
-        self.logger = logger.bind(component=self.__class__.__name__)
-
-    def start(self):
-        # Configuration of the listener happens here (resource registartion and setup etc)
-        self._setup()
-        try:
-            self._run()
-        finally:
-            self._teardown()
-
-    def _run(self):
-        while not self.stop_event.is_set():
-            self._do_work()
-            self.stop_event.wait(timeout=5)
-
+class Flaky(Component):
     def _setup(self):
         self.fail_after = self.config.fail_after
         self.fail_mode = self.config.fail_mode

@@ -1,8 +1,7 @@
 import threading
 import signal
 from loguru import logger
-from familiar.logging_setup import configure_logging
-from familiar.utils import ComponentRecipe, ComponentStatus, ManagedComponent
+from familiar.lifecycle import ComponentRecipe, ComponentStatus, ManagedComponent
 
 
 class Supervisor:
