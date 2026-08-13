@@ -29,10 +29,10 @@ recipes:
   #     fail_after: 1
   #     fail_mode: hang
 
-  - name: FlakySetupFail
-    path: flaky
-    module: Flaky
-    required: False
-    config:
-      fail_after: 1
-      fail_mode: setup
+  # - name: FlakySetupFail
+  #   path: flaky
+  #   module: Flaky
+  #   required: False
+  #   config:
+  #     fail_after: 1
+  #     fail_mode: setup

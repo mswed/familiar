@@ -72,6 +72,9 @@ class Supervisor:
                     c.status = ComponentStatus.FAILED
                     # Check if it's a required component, if it is we shutdown the whole thing
                     if c.recipe.required:
+                        self.logger.critical(
+                            f"{c.name} failed to start and is a required component. The system will now shutdown."
+                        )
                         self.stop_event.set()
 
             self.stop_event.wait(timeout=5)
