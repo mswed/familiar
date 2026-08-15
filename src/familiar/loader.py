@@ -1,4 +1,6 @@
+import os
 import yaml
+import re
 from importlib import import_module
 from pprint import pprint
 from familiar.lifecycle import ComponentRecipe
@@ -18,12 +20,11 @@ class Loader:
     def process_recipes(self):
         for rr in self.raw_recipes:
             module = import_module(rr.get("path"))
-            target = getattr(module, rr.get("module"))
-            conf = getattr(module, "Config")
-            print("Conf is", conf)
-            print("loading:", module)
-            print("config data is", rr.get("config"))
-            config = module.Config(**rr.get("config"))
+            target = getattr(module, rr.get("class"))
+            resolved_config = {
+                k: self._resolve_env_var(v) for k, v in rr.get("config", {}).items()
+            }
+            config = module.Config(**resolved_config)
 
             recipe = ComponentRecipe(
                 name=rr.get("name"),
@@ -33,3 +34,12 @@ class Loader:
             )
 
             self.recipes.append(recipe)
+
+    def _resolve_env_var(self, value):
+        if isinstance(value, str):
+            # When we have a string we try to replace the placeholder with an actual value
+            return re.sub(
+                r"\$\{(\w+)}", lambda m: os.environ.get(m.group(1), ""), value
+            )
+        # When we have anyting other than a string we just return it
+        return value

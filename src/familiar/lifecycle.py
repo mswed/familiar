@@ -1,5 +1,5 @@
 from enum import Enum, auto
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 from multiprocessing import Event, Process
 from loguru import logger
@@ -9,7 +9,8 @@ from loguru import logger
 class ComponentRecipe:
     name: str
     target: Callable
-    config: {}
+    config: dict = field(default_factory=dict)
+    handles: list = field(default_factory=list)
     required: bool = False
 
 

@@ -1,15 +1,23 @@
 from dataclasses import dataclass
-from shotgun_api3 import shotgun
-from familiar import Component, ComponentConfig
+import socket
+import time
+from datetime import datetime, timezone
+from shotgun_api3.shotgun import (
+    Shotgun,
+    AuthenticationFault,
+    ProtocolError,
+    ResponseError,
+)
+from familiar import Component, ComponentConfig, Database
 
 
 @dataclass
 class Config(ComponentConfig):
-    shotgrid_url: str = "https://www.beapot.com"
-    script_name: str = "bob the builder"
-    script_key: str = "fdsfsaflkajfalkfja"
-    max_fetch_attempts = 5
-    max_batch_size = 50
+    shotgrid_url: str = ""
+    script_name: str = ""
+    script_key: str = ""
+    max_fetch_attempts: int = 5
+    max_batch_size: int = 6000
 
 
 class Listener(Component):

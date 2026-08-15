@@ -1,13 +1,16 @@
 recipes:
   - name: Listener
     path: familiar.listener
-    module: Listener
+    class: Listener
     required: True
-    config: {}
+    config:
+      shotgrid_url: ${SHOTGRID_URL}
+      script_name: ${FAMILIAR_SCRIPT_NAME}
+      script_key: ${FAMILIAR_SCRIPT_KEY}
 
   # - name: FlakyRuntimeError
   #   path: flaky
-  #   module: Flaky
+  #   class: Flaky
   #   required: False
   #   config:
   #     fail_after: 3
@@ -15,7 +18,7 @@ recipes:
   #
   # - name: FlakyCleanExit
   #   path: flaky
-  #   module: Flaky
+  #   class: Flaky
   #   required: False
   #   config:
   #     fail_after: 1
@@ -23,7 +26,7 @@ recipes:
   #
   # - name: FlakyHang
   #   path: flaky
-  #   module: Flaky
+  #   class: Flaky
   #   required: False
   #   config:
   #     fail_after: 1
@@ -31,7 +34,7 @@ recipes:
 
   # - name: FlakySetupFail
   #   path: flaky
-  #   module: Flaky
+  #   class: Flaky
   #   required: False
   #   config:
   #     fail_after: 1
