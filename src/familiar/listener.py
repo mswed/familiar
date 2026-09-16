@@ -12,7 +12,7 @@ from familiar import Component, ComponentConfig, Database
 
 
 @dataclass
-class Config(ComponentConfig):
+class ListenerConfig(ComponentConfig):
     shotgrid_url: str = ""
     script_name: str = ""
     script_key: str = ""
@@ -21,6 +21,8 @@ class Config(ComponentConfig):
 
 
 class Listener(Component):
+    Config = ListenerConfig
+
     def _setup(self):
         self.logger.info("Listener is setting up")
         self.max_fetch_attempts = self.config.max_fetch_attempts
@@ -34,15 +36,15 @@ class Listener(Component):
         self.last_processed_event = self._db.get_latest_event_id()
 
     def _do_work(self):
-
         self.logger.info("Listener is running and stuff...")
         events = self._get_new_events()
         if events:
             for e in events:
-                self.logger.info(e.get("event_type"))
+                self.logger.info(f"{e.get('event_type')} - {e.get('attribute_name')}")
                 self._db.create_event(
                     e.get("id"),
                     e.get("event_type"),
+                    e.get("attribute_name"),
                     e.get("created_at"),
                     datetime.now(timezone.utc).isoformat(),
                     payload=e,

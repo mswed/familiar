@@ -84,7 +84,7 @@ class ManagedComponent:
         # Set the stop event to the process gets the signal to stop
         self.stop_event.set()
 
-        # Wait fo the process to shutdown
+        # Wait for the process to shutdown
         self.process.join(timeout=10)
         if self.process.is_alive():
             self.logger.warning(f"{self.name} failed to stop. Force quitting")

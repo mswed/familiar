@@ -1,4 +1,4 @@
-from familiar.component import Component, ComponentConfig
+from familiar.component import Component, ComponentConfig, ComponentInterest
 from familiar.database import Database
 
-__all__ = ["Component", "ComponentConfig", "Database"]
+__all__ = ["Component", "ComponentConfig", "ComponentInterest", "Database"]

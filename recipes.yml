@@ -8,6 +8,20 @@ recipes:
       script_name: ${FAMILIAR_SCRIPT_NAME}
       script_key: ${FAMILIAR_SCRIPT_KEY}
 
+  - name: Dispatcher
+    path: familiar.dispatcher
+    class: Dispatcher
+    required: True
+    config:
+      shotgrid_url: ${SHOTGRID_URL}
+      script_name: ${FAMILIAR_SCRIPT_NAME}
+      script_key: ${FAMILIAR_SCRIPT_KEY}
+
+  - name: Version Status Monitor
+    path: version_status_updates_task_status
+    class: VersionStatusToTaskStatus
+    required: False
+
   # - name: FlakyRuntimeError
   #   path: flaky
   #   class: Flaky

@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from multiprocessing.synchronize import Event
 import signal
+from typing import Optional
 from loguru import logger
 
 
@@ -10,7 +11,36 @@ class ComponentConfig:
     poll_interval: int = 5
 
 
+@dataclass(frozen=True)
+class ComponentInterest:
+    """A hashable, immutable class to hold what the Component is interested in
+
+    Attributes
+    ----------
+    event_type : Type of event we're interested in
+    attribute_name : Optional SG field name we're interested in
+
+    """
+
+    event_type: str
+    attribute_name: Optional[str] = None
+
+    def matches(self, event_type: str, attribute_name: Optional[str]) -> bool:
+        if self.event_type != event_type:
+            # The component does not care about this event
+            return False
+        if self.attribute_name is None:
+            # The component is interested in the event and ALL attribute names
+            return True
+
+        # Check if we're interested in the attribute
+        return self.attribute_name == attribute_name
+
+
 class Component(ABC):
+    Config: type[ComponentConfig] = ComponentConfig
+    handles: list[ComponentInterest]
+
     @classmethod
     def as_process(cls, config: ComponentConfig, stop_event: Event):
         """Create a component as a process so the supervisor can manage it

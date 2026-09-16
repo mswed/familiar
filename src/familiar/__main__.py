@@ -6,13 +6,13 @@ from familiar.loader import Loader
 
 def main():
     python_path = os.environ.get("PYTHONPATH")
-    print("PYTHONPATH:", python_path)
     # We spawn processes to expose the expected behavior in the container
     # i.e. each process is its own thing and not a copy of the original
     set_start_method("spawn")
     loader = Loader()
     loader.load_recipes()
     loader.process_recipes()
+    loader.build_interest_map()
     recipes = loader.recipes
     # recipes = [
     #     ComponentRecipe(
